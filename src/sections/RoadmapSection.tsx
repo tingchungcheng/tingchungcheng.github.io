@@ -161,12 +161,24 @@ export function RoadmapSection() {
       // Keep the chapter surface present while the card enters from below.
       // Moving the entire panel first created an empty gap after About.
       gsap.set(panel, { yPercent: 0 });
-      gsap.set(panelCard, {
-        yPercent: 100,
-        scale: 0.84,
-        rotation: -2.8,
-        transformOrigin: "50% 0%",
-      });
+      // The card rides in with the section itself (no off-screen start), so there is
+      // no empty screen between Work and the roadmap. It tilts/settles as it arrives.
+      gsap.fromTo(
+        panelCard,
+        { scale: 0.84, rotation: -2.8, transformOrigin: "50% 0%" },
+        {
+          scale: 1,
+          rotation: 0,
+          ease: "power2.out",
+          scrollTrigger: {
+            trigger: section,
+            start: "top bottom",
+            end: "top top",
+            scrub: 0.6,
+            invalidateOnRefresh: true,
+          },
+        },
+      );
       gsap.set(stops, { scale: 0.72, opacity: 0.45 });
       gsap.set(cards, { opacity: 0, y: 12, scale: 0.92 });
 
@@ -250,18 +262,7 @@ export function RoadmapSection() {
         });
       };
 
-      // First segment: bring the card up from below, then ease into 2022.
-      tl.to(
-        panelCard,
-        {
-          yPercent: 0,
-          scale: 1,
-          rotation: 0,
-          duration: INTRO_HOLD_RATIO,
-          ease: "power3.out",
-        },
-        0,
-      );
+      // First segment: hold the full-road view, then ease into 2022.
       tl.to(
         stage,
         { x: 0, y: 0, scale: 1, duration: INTRO_HOLD_RATIO, ease: "none" },

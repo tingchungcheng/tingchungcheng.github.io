@@ -6,8 +6,8 @@ import { SidebarIcon } from './SidebarIcon'
 const NAV_ITEMS = [
   { id: 'hero', label: 'Home', icon: 'home' as const },
   { id: 'quotes', label: 'About', icon: 'comment' as const },
-  { id: 'roadmap', label: 'Roadmap', icon: 'roadmap' as const },
   { id: 'work', label: 'Work', icon: 'briefcase' as const },
+  { id: 'roadmap', label: 'Roadmap', icon: 'roadmap' as const },
 ]
 
 const LINKEDIN_URL = 'https://www.linkedin.com/in/ting-chung-cheng-775a10225/'
@@ -21,7 +21,7 @@ function getActiveSectionId() {
 
   const closing = document.getElementById('closing')
   if (closing && closing.getBoundingClientRect().top <= probeY) {
-    return 'work'
+    return 'roadmap'
   }
 
   for (let i = NAV_ITEMS.length - 1; i >= 0; i -= 1) {

@@ -1,8 +1,20 @@
+import { useCallback, useState } from 'react'
+import { ProjectReportModal } from '../components/ProjectReportModal'
 import { RevealText } from '../components/RevealText'
-import { WorkProjectCard } from '../components/WorkProjectCard'
+import { WorkProjectCard, type WorkProject } from '../components/WorkProjectCard'
 import { workProjects } from '../data/workProjects'
+import { trackButtonClick } from '../lib/analytics'
 
 export function WorkSection() {
+  const [activeProject, setActiveProject] = useState<WorkProject | null>(null)
+
+  const openProject = useCallback((project: WorkProject) => {
+    trackButtonClick('work_case_study', { project_id: project.id })
+    setActiveProject(project)
+  }, [])
+
+  const closeProject = useCallback(() => setActiveProject(null), [])
+
   return (
     <section id="work" className="section work-section editorial-work">
       <div className="section-inner work-section-inner">
@@ -23,12 +35,13 @@ export function WorkSection() {
           {workProjects.map((project, index) => (
             <li key={project.id}>
               <RevealText delay={80 + index * 60}>
-                <WorkProjectCard project={project} />
+                <WorkProjectCard project={project} onOpen={openProject} />
               </RevealText>
             </li>
           ))}
         </ul>
       </div>
+      <ProjectReportModal project={activeProject} onClose={closeProject} />
     </section>
   )
 }

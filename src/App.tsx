@@ -18,8 +18,8 @@ function App() {
       <main className="app">
         <HeroSection />
         <QuotesSection />
-        <RoadmapSection />
         <WorkSection />
+        <RoadmapSection />
         <ClosingSection />
       </main>
     </>

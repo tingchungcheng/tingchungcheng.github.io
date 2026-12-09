@@ -27,7 +27,8 @@
   width: 100%;
   height: 100%;
   overflow: visible;
-  background: var(--color-navy);
+  /* Matches the Work section above so the card's rounded/tilted edges blend in */
+  background: var(--color-dark);
   will-change: transform;
 }
 
@@ -231,8 +232,12 @@
 }
 
 .roadmap-heading {
+  /* Rendered height of the cover-sized roadmap artwork (see .roadmap-stage) */
+  --roadmap-art-h: max(100svh, calc(100vw / 1.346));
+  /* The road's top edge sits ~25% down the artwork; park the heading just above it */
+  --roadmap-road-top: calc((100svh - var(--roadmap-art-h)) / 2 + var(--roadmap-art-h) * 0.25);
   position: absolute;
-  top: clamp(1.25rem, 4vh, 2rem);
+  top: max(clamp(1.25rem, 4vh, 2rem), calc(var(--roadmap-road-top) - 4.5rem));
   left: 50%;
   transform: translateX(-50%);
   margin: 0;

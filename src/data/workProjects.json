@@ -2,91 +2,112 @@
   {
     "id": "project-one",
     "title": "Lovy Pharmacy Website",
+    "report": "lovy-pharmacy",
     "image": "lovyPharm",
     "url": "https://lovypharmacy.com/",
-    "tech": ["Wordpress", "Php", "2022"]
+    "tech": ["WordPress", "PHP", "Web Design", "Internship", "2022"]
   },
   {
     "id": "project-two",
     "title": "Real-Time sign language recognition (static sign based)",
+    "report": "sign-language-recognition",
     "image": "signLanguage",
     "url": "https://drive.google.com/file/d/1fycbIfPsg8lX4rKo8R9EPdefTaDrQZ2m/view?usp=drive_link",
-    "tech": ["Tensorflow", "Python", "2023"]
+    "tech": ["TensorFlow", "Python", "Computer Vision", "2023"]
   },
   {
     "id": "project-three",
-    "title": "Go Daikin app",
+    "title": "Go Daikin Phase 3 app (2023 - 2026)",
+    "report": "go-daikin",
     "image": "goDaikin",
     "url": "https://www.daikin.com.my/smart-control/",
-    "tech": ["React Native", "AWS", "2024 - Present"]
+    "tech": ["React Native", "Redux", "AWS", "MQTT", "IoT", "2023 - 2026"]
+  },
+  {
+    "id": "project-three-phase-4",
+    "title": "Go Daikin Phase 4 app (2025 - 2027)",
+    "report": "go-daikin-phase-4",
+    "image": "goDaikinPhase4",
+    "url": "https://www.daikin.com.my/smart-control/",
+    "tech": ["React Native", "LLM Wiki", "Obsidian", "AI Agents", "IoT", "2025 - 2027"]
   },
   {
     "id": "project-four",
     "title": "My Acson app",
+    "report": "my-acson",
     "image": "myAcson",
     "url": "https://www.acson.com.my/product-my-acson-app/",
-    "tech": ["React Native", "AWS", "2024 - Present"]
+    "tech": ["React Native", "Redux", "AWS", "IoT", "2024"]
   },
   {
     "id": "project-five",
     "title": "KAMI Inventory Website",
+    "report": "kami-inventory",
     "image": "kamiInventory",
     "url": "https://www.linkedin.com/in/ting-chung-cheng-775a10225/details/projects/",
-    "tech": ["React", "GCP", "Firebase", "2025"]
+    "tech": ["React", "Firebase", "Firestore", "Cloud Run", "RBAC", "2025"]
   },
   {
     "id": "project-six",
     "title": "DocsToData (RAG Chat)",
-    "image": "ragChat",
+    "report": "docs-to-data",
+    "image": "docsToData",
     "url": "https://www.linkedin.com/in/ting-chung-cheng-775a10225/details/projects/",
-    "tech": ["React", "Python", "", "2025"]
+    "tech": ["RAG", "LangGraph", "FastAPI", "Ollama", "FAISS", "2025"]
   },
   {
     "id": "project-seven",
     "title": "Weekly Sharing Reminder Website",
+    "report": "weekly-sharing-reminder",
     "image": "weeklySharing",
     "url": "https://www.linkedin.com/in/ting-chung-cheng-775a10225/details/projects/",
-    "tech": ["React", "AWS", "2026"]
+    "tech": ["JavaScript", "AWS", "DynamoDB", "Serverless", "2026"]
   },
   {
     "id": "project-eight",
     "title": "Sign Language Recognition Mobile App",
+    "report": "sign-language-app",
     "image": "signLangRegApp",
     "url": "https://github.com/tingchungcheng/signlanguage-recognition-app",
-    "tech": ["React Native", "Tensorflow", "Python", "2026"]
+    "tech": ["React Native", "TFLite", "MediaPipe", "Computer Vision", "TTS", "2026"]
   },
   {
     "id": "project-nine",
     "title": "RNN vs Transformer Visualization Tool",
+    "report": "rnn-vs-transformer",
     "image": "RNNvsTransformer",
     "url": "https://github.com/tingchungcheng/RNNandTransformerVisualTool",
-    "tech": ["React", "FastAPI", "Machine Learning", "2026"]
+    "tech": ["React", "FastAPI", "PyTorch", "NLP", "Visualisation", "2026"]
   },
   {
     "id": "project-ten",
     "title": "GoRecall (Meeting Transcription System)",
+    "report": "gorecall",
     "image": "GoRecall",
     "url": "https://github.com/tingchungcheng/GoRecall",
-    "tech": ["React", "Ollama", "Pyannote", "2026"]
+    "tech": ["Whisper", "Pyannote", "Ollama", "ChromaDB", "FastAPI", "2026"]
+  },
+  {
+    "id": "project-fifteen",
+    "title": "Shiba Watch Tracker (Life RPG)",
+    "report": "shiba-watch-tracker",
+    "image": "shibaWatchTracker",
+    "url": "https://github.com/tingchungcheng/ios-watchos-tracker",
+    "tech": ["SwiftUI", "watchOS", "iOS", "Swift", "2026"]
   },
   {
     "id": "project-eleven",
     "title": "Lengzaicc Portfolio Website",
+    "report": "portfolio",
     "image": "portfolio",
-    "tech": ["React", "Vite", "2026"]
+    "tech": ["React", "TypeScript", "Vite", "GSAP", "Lenis", "2026"]
   },
   {
     "id": "project-twelve",
     "title": "C-arot — Tarot & Astrology Experience",
+    "report": "c-arot",
     "image": "carot",
     "url": "https://c-arot.com",
-    "tech": ["Next.js", "TypeScript", "AWS", "AI", "2026"]
-  },
-  {
-    "id": "project-fourteen",
-    "title": "N0ted Mobile Notes App",
-    "image": "n0ted",
-    "url": "https://github.com/tingchungcheng/N0ted",
-    "tech": ["Expo", "React Native", "TypeScript", "2026"]
+    "tech": ["Next.js", "TypeScript", "GSAP", "OpenAI", "AWS", "2026"]
   }
 ]
