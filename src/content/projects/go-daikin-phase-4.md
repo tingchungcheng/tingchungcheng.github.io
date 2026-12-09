@@ -12,7 +12,7 @@
 
 Phase 4 is the redesign of GO Daikin, Daikin Malaysia's smart air-conditioner app. I worked on this project from September 2025 to December 2026: new navigation, new unit control, offline support, widgets, and hundreds of fixes from QA, affiliates and code review.
 
-![Home · Unit control with AI Mode · Weekly energy usage](go-daikin-p4-1.png) ![](go-daikin-p4-2.png) ![](go-daikin-p4-3.png)
+![Home · Unit control with AI Mode · Weekly energy usage](go-daikin-p4-1.webp) ![](go-daikin-p4-2.webp) ![](go-daikin-p4-3.webp)
 
 ## The problem
 
@@ -37,11 +37,11 @@ The vault mirrors the app itself:
 
 Each hub maps one-to-one to a tab in the app, so the docs read like walking through the product.
 
-![Favourite Devices · Schedule · Home-screen widgets](02-Fav.PNG) ![](02-Schedule.PNG) ![](02-Widget.jpg)
+![Favourite Devices · Schedule · Home-screen widgets](02-Fav.webp) ![](02-Schedule.webp) ![](02-Widget.webp)
 
 Links are deliberate. Early on, the notes cross-linked everything with "Related" sections, and the graph turned into noise. We cut those, keeping only links where one note genuinely depends on another, so the graph now shows the real structure of the app. Hubs are blue and Resolved Issues are red, so problem areas stand out at a glance.
 
-![The Phase 4 knowledge graph in Obsidian: hubs in blue, resolved-issue notes in red](01-feature-map.png)
+![The Phase 4 knowledge graph in Obsidian: hubs in blue, resolved-issue notes in red](01-feature-map.webp)
 
 ## How the LLM keeps it honest
 

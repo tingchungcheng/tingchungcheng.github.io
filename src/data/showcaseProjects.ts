@@ -1,27 +1,27 @@
 // Hero "work transition" showcase. Projects and images mirror the Work section:
 // same projects (in Work order) and the same latest screenshots used in each case study.
-import goDaikinOne from "../../showcase_landing/daikin-acson/go-daikin-p4-1.png";
-import goDaikinTwo from "../../showcase_landing/daikin-acson/go-daikin-p4-2.png";
-import goDaikinThree from "../../showcase_landing/daikin-acson/go-daikin-p4-3.png";
-import goDaikinFav from "../content/projects/go-daikin-phase-4/02-Fav.PNG";
-import goDaikinSchedule from "../content/projects/go-daikin-phase-4/02-Schedule.PNG";
-import goDaikinWidget from "../content/projects/go-daikin-phase-4/02-Widget.jpg";
-import myAcsonOne from "../../showcase_landing/daikin-acson/my-acson-1.PNG";
-import kamiOne from "../../showcase_landing/kami-inventory-demo/kami-inventory-demo-1.png";
-import kamiTwo from "../../showcase_landing/kami-inventory-demo/kami-inventory-demo-2.png";
-import docsChat from "../content/projects/docs-to-data/01-chat.png";
-import docsTools from "../content/projects/docs-to-data/02-tools.png";
-import docsLibrary from "../content/projects/docs-to-data/04-library.png";
-import docsProjects from "../content/projects/docs-to-data/07-projectboard.png";
-import shibaOne from "../../showcase_landing/shiba-watch-tracker/shiba-watch-tracker-1.png";
-import shibaTwo from "../../showcase_landing/shiba-watch-tracker/shiba-watch-tracker-2.png";
-import shibaThree from "../../showcase_landing/shiba-watch-tracker/shiba-watch-tracker-3.png";
-import shibaWatchOne from "../../showcase_landing/shiba-watch-tracker/shiba-watch-tracker-watch-1.png";
-import shibaWatchTwo from "../../showcase_landing/shiba-watch-tracker/shiba-watch-tracker-watch-2.png";
-import cArotOne from "../../showcase_landing/c-arot/c-arot-1.png";
-import cArotTwo from "../../showcase_landing/c-arot/c-arot-2.png";
-import cArotThree from "../../showcase_landing/c-arot/c-arot-3.png";
-import cArotFour from "../../showcase_landing/c-arot/c-arot-4.png";
+import goDaikinOne from "../../showcase_landing/daikin-acson/go-daikin-p4-1.webp";
+import goDaikinTwo from "../../showcase_landing/daikin-acson/go-daikin-p4-2.webp";
+import goDaikinThree from "../../showcase_landing/daikin-acson/go-daikin-p4-3.webp";
+import goDaikinFav from "../content/projects/go-daikin-phase-4/02-Fav.webp";
+import goDaikinSchedule from "../content/projects/go-daikin-phase-4/02-Schedule.webp";
+import goDaikinWidget from "../content/projects/go-daikin-phase-4/02-Widget.webp";
+import myAcsonOne from "../../showcase_landing/daikin-acson/my-acson-1.webp";
+import kamiOne from "../../showcase_landing/kami-inventory-demo/kami-inventory-demo-1.webp";
+import kamiTwo from "../../showcase_landing/kami-inventory-demo/kami-inventory-demo-2.webp";
+import docsChat from "../content/projects/docs-to-data/01-chat.webp";
+import docsTools from "../content/projects/docs-to-data/02-tools.webp";
+import docsLibrary from "../content/projects/docs-to-data/04-library.webp";
+import docsProjects from "../content/projects/docs-to-data/07-projectboard.webp";
+import shibaOne from "../../showcase_landing/shiba-watch-tracker/shiba-watch-tracker-1.webp";
+import shibaTwo from "../../showcase_landing/shiba-watch-tracker/shiba-watch-tracker-2.webp";
+import shibaThree from "../../showcase_landing/shiba-watch-tracker/shiba-watch-tracker-3.webp";
+import shibaWatchOne from "../../showcase_landing/shiba-watch-tracker/shiba-watch-tracker-watch-1.webp";
+import shibaWatchTwo from "../../showcase_landing/shiba-watch-tracker/shiba-watch-tracker-watch-2.webp";
+import cArotOne from "../../showcase_landing/c-arot/c-arot-1.webp";
+import cArotTwo from "../../showcase_landing/c-arot/c-arot-2.webp";
+import cArotThree from "../../showcase_landing/c-arot/c-arot-3.webp";
+import cArotFour from "../../showcase_landing/c-arot/c-arot-4.webp";
 
 export type ShowcaseDevice = "phone" | "laptop";
 

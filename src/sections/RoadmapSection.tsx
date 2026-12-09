@@ -356,7 +356,7 @@ export function RoadmapSection() {
                   {stop.year}
                 </button>
                 <div>
-                  <img src={stop.image} alt={`${stop.title} project image`} />
+                  <img src={stop.image} alt={`${stop.title} project image`} loading="lazy" decoding="async" />
                   <h3>{stop.title}</h3>
                   <p>{stop.description}</p>
                 </div>
@@ -440,7 +440,7 @@ export function RoadmapSection() {
                       }}
                       className="roadmap-stop-card"
                     >
-                      <img src={stop.image} alt="" />
+                      <img src={stop.image} alt="" loading="lazy" decoding="async" />
                       <h3>
                         {stop.year}. {stop.title}
                       </h3>

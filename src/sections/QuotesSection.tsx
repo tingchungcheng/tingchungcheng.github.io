@@ -1,6 +1,6 @@
 import { RevealText } from "../components/RevealText";
 import { useTypingQuote } from "../hooks/useTypingQuote";
-import portrait from "../../tingcc_1.jpg";
+import portrait from "../../tingcc_1.webp";
 
 export function QuotesSection() {
   const quote = useTypingQuote();

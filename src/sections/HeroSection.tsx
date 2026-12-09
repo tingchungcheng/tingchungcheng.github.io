@@ -17,28 +17,43 @@ export function HeroSection() {
 
   useEffect(() => {
     let isMounted = true;
+    // Every image, in the order the showcase plays them.
     const sources = Array.from(
       new Set(
-        showcaseProjects.flatMap((project) => [
-          ...project.images.map((image) => image.src),
-          ...(project.watchImages ?? []),
-        ]),
+        showcaseProjects.flatMap((project) =>
+          project.images.flatMap((image, index) => [
+            image.src,
+            ...(project.watchImages?.[index] ? [project.watchImages[index]] : []),
+          ]),
+        ),
       ),
     );
 
-    Promise.all(
-      sources.map(
-        (source) =>
-          new Promise<void>((resolve) => {
-            const image = new window.Image();
-            image.onload = () => resolve();
-            image.onerror = () => resolve();
-            image.src = source;
-          }),
-      ),
-    ).then(() => {
+    const loadImage = (source: string) =>
+      new Promise<void>((resolve) => {
+        const image = new window.Image();
+        image.decoding = "async";
+        image.onload = () => resolve();
+        image.onerror = () => resolve();
+        image.src = source;
+      });
+
+    // Show the showcase as soon as the first image is ready...
+    const [first, ...rest] = sources;
+    loadImage(first).then(() => {
       if (isMounted) setIsShowcaseReady(true);
     });
+
+    // ...while the rest keep downloading in the background, in play order,
+    // a few at a time so the upcoming slides are always cached first.
+    const BACKGROUND_CONCURRENCY = 3;
+    let cursor = 0;
+    const worker = async () => {
+      while (isMounted && cursor < rest.length) {
+        await loadImage(rest[cursor++]);
+      }
+    };
+    for (let i = 0; i < BACKGROUND_CONCURRENCY; i += 1) void worker();
 
     return () => {
       isMounted = false;

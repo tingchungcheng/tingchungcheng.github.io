@@ -38,6 +38,6 @@ React Native, TypeScript, Expo dev client, Vision Camera, MediaPipe, TensorFlow 
 <!-- ===== SOURCE NOTES (not rendered) =====
 
 Source: https://github.com/tingchungcheng/signlanguage-recognition-app
-Architecture plan image: sign-language-app/02-architecture-plan.png (shown in carousel)
+Architecture plan image: sign-language-app/02-architecture-plan.webp (shown in carousel)
 
 -->
