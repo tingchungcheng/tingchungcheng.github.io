@@ -1422,10 +1422,329 @@ h2 {
 
 .about-section {
   min-height: auto;
-  overflow: hidden;
+  /* clip (not hidden) so the sticky About chapters still pin to the viewport */
+  overflow: clip;
   justify-content: flex-start;
   background: var(--color-paper);
   color: var(--color-ink);
+}
+
+/* ---------- About: scroll chapters (intro → education → experience) ---------- */
+.about-section--pinned {
+  padding-top: 0;
+}
+
+.about-section--pinned .about-story {
+  /* 1 screen of pin + ~75vh of scroll per chapter */
+  height: calc(100dvh + 225vh);
+}
+
+.about-section--pinned .about-story-pin {
+  position: sticky;
+  top: 0;
+  display: flex;
+  height: 100dvh;
+  /* clear the fixed 4.75rem top nav */
+  padding-block: calc(4.75rem + clamp(0.75rem, 2.5vh, 2rem)) clamp(1rem, 2.5vh, 2rem);
+}
+
+.about-section--pinned .about-story-pin > .about-inner {
+  display: flex;
+  flex-direction: column;
+}
+
+.about-head-chapter {
+  color: var(--color-ink);
+}
+
+.about-chapters {
+  display: grid;
+}
+
+.about-section--pinned .about-chapters {
+  flex: 1;
+  align-items: center;
+  min-height: 0;
+}
+
+.about-chapter {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+
+.about-section--pinned .about-chapter {
+  opacity: 0;
+  visibility: hidden;
+  transform: translate3d(0, 2.5rem, 0);
+  filter: blur(6px);
+  transition:
+    opacity 0.55s ease,
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.55s ease,
+    visibility 0s linear 0.7s;
+}
+
+.about-section--pinned .about-chapter.is-active {
+  opacity: 1;
+  visibility: visible;
+  transform: translate3d(0, 0, 0);
+  filter: none;
+  transition-delay: 0.12s, 0.12s, 0.12s, 0s;
+}
+
+.about-section--pinned .about-chapter .about-grid {
+  margin-top: 0;
+}
+
+/* Stacked (mobile / reduced motion): chapters flow one after another */
+.about-section:not(.about-section--pinned) .about-chapter + .about-chapter {
+  margin-top: clamp(4rem, 12vw, 7rem);
+}
+
+.about-grid.about-grid--chapter {
+  grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: center;
+}
+
+.about-grid.about-grid--chapter h2 {
+  font-size: clamp(2.4rem, 5vw, 5.2rem);
+}
+
+@media (max-width: 720px) {
+  .about-grid.about-grid--chapter {
+    grid-template-columns: 1fr;
+  }
+}
+
+.about-chapter-index {
+  display: block;
+  margin-bottom: 1.25rem;
+  color: var(--color-muted-ink);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.about-chapter-lede {
+  max-width: 30ch;
+  margin: 1.5rem 0 0;
+  color: var(--color-ink);
+  font-size: clamp(1rem, 1.6vw, 1.2rem);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.about-card,
+.about-timeline-item {
+  position: relative;
+  padding: clamp(1rem, 1.8vh, 1.4rem) clamp(1.1rem, 2vw, 1.5rem);
+  border: 1px solid rgba(127, 199, 217, 0.4);
+  background: var(--color-dark);
+  box-shadow: 0.85rem 0.85rem 0 rgba(127, 199, 217, 0.14);
+}
+
+.about-card-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  color: var(--color-muted-ink);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.about-card h4,
+.about-timeline-item h4 {
+  margin: 0.85rem 0 0;
+  color: var(--color-white);
+  font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.about-card-org {
+  margin: 0.3rem 0 0;
+  color: var(--color-blue);
+  font-size: 0.92rem;
+}
+
+.about-card-badge {
+  display: inline-block;
+  margin: 1rem 0 0;
+  padding: 0.3rem 0.6rem;
+  border: 1px solid rgba(127, 199, 217, 0.55);
+  color: var(--color-white);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.about-card ul,
+.about-timeline-item ul {
+  display: grid;
+  gap: 0.45rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.about-card li,
+.about-timeline-item li {
+  position: relative;
+  padding-left: 1rem;
+  color: rgba(220, 242, 241, 0.82);
+  font-size: 0.86rem;
+  line-height: 1.45;
+}
+
+.about-card li::before,
+.about-timeline-item li::before {
+  content: "";
+  position: absolute;
+  top: 0.62em;
+  left: 0;
+  width: 0.4rem;
+  height: 1px;
+  background: var(--color-blue);
+}
+
+.about-timeline {
+  display: grid;
+  gap: 0.9rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.about-timeline-item.is-current {
+  border-color: rgba(127, 199, 217, 0.75);
+}
+
+.about-timeline-item.is-current .about-card-meta span:last-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--color-white);
+}
+
+.about-timeline-item.is-current .about-card-meta span:last-child::before {
+  content: "";
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: #7fd99a;
+  box-shadow: 0 0 0.6rem rgba(127, 217, 154, 0.8);
+}
+
+.about-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 1rem;
+}
+
+.about-stack span {
+  padding: 0.2rem 0.5rem;
+  border-radius: 999px;
+  background: rgba(127, 199, 217, 0.12);
+  color: var(--color-sky);
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+}
+
+/* Shorter laptop screens: tighten the cards so every chapter fits the pin */
+@media (max-height: 840px) {
+  .about-section--pinned .about-card,
+  .about-section--pinned .about-timeline-item {
+    padding: 0.85rem 1.1rem;
+  }
+
+  .about-section--pinned .about-card h4,
+  .about-section--pinned .about-timeline-item h4 {
+    margin-top: 0.55rem;
+  }
+
+  .about-section--pinned .about-card ul,
+  .about-section--pinned .about-timeline-item ul {
+    gap: 0.25rem;
+    margin-top: 0.65rem;
+  }
+
+  .about-section--pinned .about-card li,
+  .about-section--pinned .about-timeline-item li {
+    font-size: 0.8rem;
+    line-height: 1.38;
+  }
+
+  .about-section--pinned .about-stack {
+    margin-top: 0.65rem;
+  }
+
+  .about-section--pinned .about-timeline {
+    gap: 0.7rem;
+  }
+}
+
+.about-rail {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: clamp(1rem, 3vh, 2rem);
+}
+
+.about-rail-track {
+  position: relative;
+  height: 1px;
+  background: rgba(220, 242, 241, 0.18);
+}
+
+.about-rail-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--color-blue);
+  transform: scaleX(var(--about-progress, 0));
+  transform-origin: left center;
+}
+
+.about-rail ol {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.about-rail li:nth-child(2) {
+  text-align: center;
+}
+
+.about-rail li:last-child {
+  text-align: right;
+}
+
+.about-rail button {
+  padding: 0.25rem 0;
+  border: 0;
+  background: none;
+  color: var(--color-muted-ink);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  opacity: 0.55;
+  transition: opacity 0.25s ease, color 0.25s ease;
+}
+
+.about-rail button span {
+  margin-right: 0.3rem;
+}
+
+.about-rail button:hover,
+.about-rail button:focus-visible,
+.about-rail button.is-active {
+  color: var(--color-white);
+  opacity: 1;
 }
 
 .about-inner {
