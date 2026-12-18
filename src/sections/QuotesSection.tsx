@@ -6,7 +6,12 @@ import { useTypingQuote } from "../hooks/useTypingQuote";
 import { getLenis } from "../hooks/useSmoothScroll";
 import { trackButtonClick } from "../lib/analytics";
 import { education, experience } from "../data/aboutTimeline";
+import { openWorkProject } from "../lib/workProjectNav";
 import portrait from "../../tingcc_1.webp";
+import unmMark from "../assets/unm-logo-mark.webp";
+
+// Faint University of Nottingham marks scattered behind the Education chapter.
+const UNM_MARKS = ["a", "b", "c", "d"] as const;
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -81,6 +86,11 @@ export function QuotesSection() {
     window.scrollTo({ top: y, behavior: "smooth" });
   };
 
+  const openCaseStudy = (projectId: string) => {
+    trackButtonClick("about_experience_case_study", { project_id: projectId });
+    openWorkProject(projectId);
+  };
+
   const chapterClass = (index: number) =>
     `about-chapter about-chapter--${CHAPTERS[index].key}${
       !pinned || active === index ? " is-active" : ""
@@ -148,6 +158,18 @@ export function QuotesSection() {
                 className={chapterClass(1)}
                 inert={pinned && active !== 1}
               >
+                <div className="about-edu-marks" aria-hidden="true">
+                  {UNM_MARKS.map((key) => (
+                    <img
+                      key={key}
+                      className={`about-edu-mark about-edu-mark--${key}`}
+                      src={unmMark}
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  ))}
+                </div>
                 <div className="about-grid about-grid--chapter">
                   <div className="about-chapter-intro">
                     <span className="about-chapter-index">02 — Education</span>
@@ -194,7 +216,7 @@ export function QuotesSection() {
                     {experience.map((job) => (
                       <li
                         key={job.company}
-                        className={`about-timeline-item${job.current ? " is-current" : ""}`}
+                        className={`about-timeline-item${job.current ? " is-current" : ""}${job.projectId ? " is-linked" : ""}`}
                       >
                         <div className="about-card-meta">
                           <span>{job.period}</span>
@@ -211,7 +233,20 @@ export function QuotesSection() {
                           {job.stack.map((tool) => (
                             <span key={tool}>{tool}</span>
                           ))}
+                          {job.projectLabel && (
+                            <span className="about-case-hint" aria-hidden="true">
+                              View {job.projectLabel} →
+                            </span>
+                          )}
                         </div>
+                        {job.projectId && (
+                          <button
+                            type="button"
+                            className="about-timeline-open"
+                            aria-label={`Open the ${job.projectLabel} case study in Work`}
+                            onClick={() => openCaseStudy(job.projectId!)}
+                          />
+                        )}
                       </li>
                     ))}
                   </ol>

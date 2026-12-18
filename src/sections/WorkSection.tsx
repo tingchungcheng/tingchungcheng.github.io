@@ -1,9 +1,11 @@
-import { useCallback, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { ProjectReportModal } from '../components/ProjectReportModal'
 import { RevealText } from '../components/RevealText'
 import { WorkProjectCard, type WorkProject } from '../components/WorkProjectCard'
 import { workProjects } from '../data/workProjects'
 import { trackButtonClick } from '../lib/analytics'
+import { onOpenWorkProject } from '../lib/workProjectNav'
+import { scrollToSection } from '../hooks/useSmoothScroll'
 
 export function WorkSection() {
   const [activeProject, setActiveProject] = useState<WorkProject | null>(null)
@@ -14,6 +16,17 @@ export function WorkSection() {
   }, [])
 
   const closeProject = useCallback(() => setActiveProject(null), [])
+
+  // Opened from elsewhere (About → Experience): scroll here first, then show the modal.
+  useEffect(
+    () =>
+      onOpenWorkProject((projectId) => {
+        const project = workProjects.find((item) => item.id === projectId)
+        if (!project) return
+        scrollToSection('work', () => openProject(project))
+      }),
+    [openProject],
+  )
 
   return (
     <section id="work" className="section work-section editorial-work">

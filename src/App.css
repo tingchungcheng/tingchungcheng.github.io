@@ -1645,7 +1645,7 @@ h2 {
   margin-top: 1rem;
 }
 
-.about-stack span {
+.about-stack span:not(.about-case-hint) {
   padding: 0.2rem 0.5rem;
   border-radius: 999px;
   background: rgba(127, 199, 217, 0.12);
@@ -1685,6 +1685,106 @@ h2 {
   .about-section--pinned .about-timeline {
     gap: 0.7rem;
   }
+}
+
+/* Education: faint University of Nottingham marks in the backdrop */
+.about-chapter--education {
+  position: relative;
+  isolation: isolate;
+}
+
+.about-edu-marks {
+  position: absolute;
+  inset: -16vh -1rem;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.about-section:not(.about-section--pinned) .about-edu-marks {
+  inset: -2rem 0;
+}
+
+.about-edu-mark {
+  position: absolute;
+  height: auto;
+  opacity: 0.06;
+  user-select: none;
+}
+
+.about-edu-mark--a {
+  top: 2%;
+  left: 0;
+  width: clamp(7rem, 11vw, 9.5rem);
+  transform: rotate(-7deg);
+}
+
+.about-edu-mark--b {
+  bottom: 4%;
+  left: 30%;
+  width: clamp(6rem, 9vw, 8rem);
+  opacity: 0.045;
+  transform: rotate(5deg);
+}
+
+.about-edu-mark--c {
+  top: 0;
+  right: 6%;
+  width: clamp(8rem, 12vw, 11rem);
+  opacity: 0.08;
+  transform: rotate(4deg);
+}
+
+.about-edu-mark--d {
+  bottom: 0;
+  right: 24%;
+  width: clamp(6rem, 8vw, 7rem);
+  opacity: 0.05;
+  transform: rotate(-4deg);
+}
+
+/* Experience cards open the matching Work case study */
+.about-timeline-item.is-linked {
+  transition:
+    border-color 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.about-timeline-item.is-linked:hover,
+.about-timeline-item.is-linked:focus-within {
+  border-color: var(--color-blue);
+  transform: translate3d(-2px, -2px, 0);
+  box-shadow: 1.05rem 1.05rem 0 rgba(127, 199, 217, 0.2);
+}
+
+.about-timeline-open {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.about-timeline-open:focus-visible {
+  outline: 2px solid var(--color-blue);
+  outline-offset: 3px;
+}
+
+.about-case-hint {
+  margin-left: auto;
+  color: var(--color-blue);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  opacity: 0.7;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.about-timeline-item.is-linked:hover .about-case-hint,
+.about-timeline-item.is-linked:focus-within .about-case-hint {
+  opacity: 1;
+  transform: translateX(3px);
 }
 
 .about-rail {

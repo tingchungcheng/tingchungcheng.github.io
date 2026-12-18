@@ -15,6 +15,9 @@ export type ExperienceEntry = {
   role: string;
   company: string;
   current?: boolean;
+  /** Work project (workProjects.json id) opened when the card is clicked. */
+  projectId?: string;
+  projectLabel?: string;
   highlights: string[];
   stack: string[];
 };
@@ -37,6 +40,8 @@ export const experience: ExperienceEntry[] = [
     role: "Software Developer (React Native)",
     company: "Daikin Malaysia Sdn Bhd",
     current: true,
+    projectId: "project-three-phase-4",
+    projectLabel: "Go Daikin Phase 4",
     highlights: [
       "Contributed to Go Daikin Phase 3 and led development of Phase 4.",
       "Delivered core features for Daikin 4-star (2024) and 5-star (2025–2026) models.",
@@ -49,6 +54,8 @@ export const experience: ExperienceEntry[] = [
     period: "Jun 2022 — Sep 2022",
     role: "Web Developer Intern (WordPress)",
     company: "BP Healthcare",
+    projectId: "project-one",
+    projectLabel: "Lovy Pharmacy Website",
     highlights: [
       "Built the Lovy Pharmacy website from scratch with the design and marketing teams.",
     ],

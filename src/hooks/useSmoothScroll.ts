@@ -12,16 +12,17 @@ export function getLenis() {
 }
 
 /** Scroll to a section id with Lenis momentum, or native smooth scroll as fallback. */
-export function scrollToSection(id: string) {
+export function scrollToSection(id: string, onComplete?: () => void) {
   const target = document.getElementById(id)
   if (!target) return
 
   if (lenis) {
-    lenis.scrollTo(target, { duration: 1.15 })
+    lenis.scrollTo(target, { duration: 1.15, onComplete })
     return
   }
 
   target.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  if (onComplete) window.setTimeout(onComplete, 700)
 }
 
 export function useSmoothScroll() {
